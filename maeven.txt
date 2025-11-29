@@ -1,0 +1,22 @@
+package SampleJSON.SampleJSON;
+
+import java.10.FileReader;
+
+public class ReadJSON {
+
+    public static void main(String[] args) throws IOException, ParseException {
+        JSONParser jsonParser = new JSONParser();
+
+        // Path to your JSON file
+        FileReader reader = new FileReader(".\\JSON\\student.json");
+
+        Object obj = jsonParser.parse(reader);
+        JSONObject studentObj = (JSONObject) obj;
+
+        String fname = (String) studentObj.get("firstname");
+        String lname = (String) studentObj.get("lastname");
+
+        System.out.println("Firstname: " + fname);
+        System.out.println("Lastname: " + lname);
+    }
+}
